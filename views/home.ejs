@@ -1,16 +1,18 @@
-<%- include('partials/header') %>
+<%- include('partials/head') %>
 
-
-<div class="jumbotron centered">
-  <div class="container">
-    <i class="fas fa-dollar-sign fa-6x"></i>
-    <h1 class="display-3">Kantor</h1>
-    <p class="lead">Wymiany walut</p>
-    <hr>
-    <a class="btn btn-light btn-lg" href="/register" role="button">Register</a>
-    <a class="btn btn-dark btn-lg" href="/login" role="button">Login</a>
-
+<section class="hero">
+  <div>
+    <h1>Wymieniaj waluty po kursach&nbsp;NBP</h1>
+    <p class="lead">
+      Prosty kantor internetowy: zasilasz wirtualne konto, sprawdzasz aktualne kursy
+      kupna i sprzedaży i wymieniasz między sześcioma walutami.
+    </p>
+    <div class="actions">
+      <a class="btn" href="/register">Załóż konto</a>
+      <a class="btn btn--ghost" href="/login">Mam już konto</a>
+    </div>
   </div>
-</div>
+  <%- include('partials/rates-board') %>
+</section>
 
-<%- include('partials/footer') %>
+<%- include('partials/foot') %>

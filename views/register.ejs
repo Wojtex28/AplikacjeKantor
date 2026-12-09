@@ -1,35 +1,25 @@
-<%- include('partials/header') %>
-<div class="container mt-5">
-  <h1 class="loginleft">Rejestracja</h1>
+<%- include('partials/head') %>
 
-  <div class="row">
-    <div class="col-sm-8">
-      <div class="card">
-        <div class="card-body">
+<section class="card narrow">
+  <h1>Rejestracja</h1>
+  <% if (error) { %><div class="alert alert--error" role="alert"><%= error %></div><% } %>
+  <form action="/register" method="post" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="field">
+      <span>E-mail</span>
+      <input type="email" name="email" value="<%= email %>" autocomplete="email" required autofocus>
+    </label>
+    <label class="field">
+      <span>Hasło <small class="muted">(min. 8 znaków)</small></span>
+      <input type="password" name="password" autocomplete="new-password" minlength="8" required>
+    </label>
+    <label class="field">
+      <span>Powtórz hasło</span>
+      <input type="password" name="passwordRepeat" autocomplete="new-password" minlength="8" required>
+    </label>
+    <button type="submit" class="btn btn--block">Załóż konto</button>
+  </form>
+  <p class="muted center">Masz już konto? <a href="/login">Zaloguj się</a></p>
+</section>
 
-          <!-- Makes POST request to /register route -->
-          <form action="/register" method="POST">
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" class="form-control" name="username">
-            </div>
-            <div class="form-group">
-              <label for="password">Password</label>
-              <input type="password" class="form-control" name="password">
-            </div>
-            <button type="submit" class="btn btn-dark">Zarejestruj</button>
-          </form>
-
-        </div>
-      </div>
-    </div>
-
-  </div>
-  <div>
-    <a href="/">
-      <i class="arrow fas fa-long-arrow-alt-left fa-5x"></i>
-    </a>
-  </div>
-</div>
-
-<%- include('partials/header') %>
+<%- include('partials/foot') %>

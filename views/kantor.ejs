@@ -1,73 +1,44 @@
-<%- include('partials/header') %>
- 
-<div class="jumbotron text-center">
-  <div class="container">
-    <i class="fas fa-dollar-sign fa-6x"></i>
-    <h1 class="display-3">Kantor</h1>
- 
-    <h2>Twoje środki:</h2>
-    <hr>
-    <div class="row">
-      <div class="col">
-        <h3>
-          <%=userEur%> EUR
-        </h3>
-      </div>
-      <div class="col">
-        <h3>
-          <%=userPln%> PLN
-        </h3>
-      </div>
-      <div class="col">
-        <h3>
-          <%=userNok%> NOK
-        </h3>
-      </div>
-      <div class="col">
-        <h3>
-          <%=userGbp%> GBP
-        </h3>
-      </div>
-      <div class="col">
-        <h3>
-          <%=userUsd%> USD
-        </h3>
-      </div>
-    </div>
-    <hr>
- 
-    <div class="row">
-      <div class="col">
-        <h6>
-          KURS EUR:
-        </h6>
-      </div>
-      <div class="col">
-        <h6>
-          <%=Pln%> PLN
-        </h6>
-      </div>
-      <div class="col">
-        <h6>
-          <%=Nok%> NOK
-        </h6>
-      </div>
-      <div class="col">
-        <h6>
-          <%=Gbp%> GBP
-        </h6>
-      </div>
-      <div class="col">
-        <h6>
-          <%=Usd%> USD
-        </h6>
-      </div>
-    </div>
-    <hr>
-    <a class="btn btn-light btn-lg" href="/logout" role="button">Log Out</a>
-    <a class="btn btn-dark btn-lg" href="/payment" role="button">Wpłać</a>
-    <a class="btn btn-primary btn-lg" href="/exchange" role="button">Wymień</a>
+<%- include('partials/head') %>
+
+<section class="summary">
+  <div>
+    <p class="muted">Łączna wartość środków</p>
+    <p class="summary__total num"><%= formatAmount(totalPln) %> <span>PLN</span></p>
+    <p class="muted small">Szacunek po kursach kupna kantoru<%= effectiveDate ? ` z ${effectiveDate}` : '' %>.</p>
   </div>
+  <div class="actions">
+    <a class="btn" href="/wymiana">Wymień walutę</a>
+    <a class="btn btn--ghost" href="/wplata">Wpłać środki</a>
+  </div>
+</section>
+
+<section class="wallets">
+  <% for (const code of CODES) { %>
+    <article class="wallet <%= balances[code] ? '' : 'wallet--empty' %>">
+      <header class="wallet__head">
+        <span class="code"><%= code %></span>
+        <span class="muted small"><%= CURRENCIES[code].name %></span>
+      </header>
+      <p class="wallet__amount num"><%= formatAmount(balances[code]) %></p>
+      <footer class="wallet__links small">
+        <a href="/wplata?waluta=<%= code %>">Wpłać</a>
+        <% if (balances[code]) { %>
+          <a href="/wymiana?z=<%= code %>">Wymień</a>
+        <% } %>
+      </footer>
+    </article>
+  <% } %>
+</section>
+
+<div class="grid-2">
+  <%- include('partials/rates-board') %>
+  <section class="card">
+    <div class="card__head">
+      <h2>Ostatnie operacje</h2>
+      <a href="/historia" class="small">Pełna historia →</a>
+    </div>
+    <%- include('partials/history-list') %>
+  </section>
 </div>
- 
-<%- include('partials/footer') %>
+
+<%- include('partials/foot') %>

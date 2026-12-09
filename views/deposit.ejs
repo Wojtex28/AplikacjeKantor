@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+
+<section class="card narrow">
+  <h1>Wpłata środków</h1>
+  <p class="muted">To konto demonstracyjne – nic nie płacisz, środki po prostu pojawią się na saldzie.</p>
+  <% if (error) { %><div class="alert alert--error" role="alert"><%= error %></div><% } %>
+  <form action="/wplata" method="post" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="field-row">
+      <label class="field field--grow">
+        <span>Kwota</span>
+        <input type="text" name="amount" value="<%= values.amount %>" inputmode="decimal"
+               placeholder="np. 500,00" autocomplete="off" required autofocus>
+      </label>
+      <label class="field">
+        <span>Waluta</span>
+        <select name="currency">
+          <% for (const code of CODES) { %>
+            <option value="<%= code %>" <%= values.currency === code ? 'selected' : '' %>><%= code %></option>
+          <% } %>
+        </select>
+      </label>
+    </div>
+    <button type="submit" class="btn btn--block">Wpłać</button>
+  </form>
+</section>
+
+<%- include('partials/foot') %>

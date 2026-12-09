@@ -1,0 +1,30 @@
+<section class="card board">
+  <div class="card__head">
+    <h2>Kursy walut</h2>
+    <% if (effectiveDate) { %>
+      <span class="muted">NBP, tabela C z <%= effectiveDate %></span>
+    <% } %>
+  </div>
+  <% if (Object.keys(rates).length === 0) { %>
+    <p class="muted">Kursy jeszcze się nie załadowały – NBP nie odpowiada. Spróbuj za chwilę.</p>
+  <% } else { %>
+    <table class="board__table">
+      <thead>
+        <tr><th>Waluta</th><th class="num">Kupno</th><th class="num">Sprzedaż</th></tr>
+      </thead>
+      <tbody>
+        <% for (const code of CODES) { if (!rates[code]) continue; %>
+          <tr>
+            <td>
+              <span class="code"><%= code %></span>
+              <span class="muted board__name"><%= CURRENCIES[code].name %></span>
+            </td>
+            <td class="num board__rate"><%= formatRate(rates[code].bid) %></td>
+            <td class="num board__rate"><%= formatRate(rates[code].ask) %></td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+    <p class="muted small">Kupno – za tyle kantor kupi od Ciebie 1 jednostkę waluty. Sprzedaż – za tyle Ci ją sprzeda. Ceny w PLN.</p>
+  <% } %>
+</section>
