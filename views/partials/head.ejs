@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Kantor</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="logo" href="/">
+        <span class="logo__mark" aria-hidden="true">zł</span>
+        <span>Kantor</span>
+      </a>
+      <nav class="nav">
+        <% if (currentUser) { %>
+          <a href="/kantor" class="<%= path === '/kantor' ? 'is-active' : '' %>">Pulpit</a>
+          <a href="/wplata" class="<%= path === '/wplata' ? 'is-active' : '' %>">Wpłata</a>
+          <a href="/wymiana" class="<%= path === '/wymiana' ? 'is-active' : '' %>">Wymiana</a>
+          <a href="/historia" class="<%= path === '/historia' ? 'is-active' : '' %>">Historia</a>
+          <form action="/logout" method="post" class="nav__logout">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <button type="submit" class="link-button" title="<%= currentUser.email %>">Wyloguj</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="<%= path === '/login' ? 'is-active' : '' %>">Logowanie</a>
+          <a href="/register" class="btn btn--small">Załóż konto</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    <% if (flash) { %>
+      <div class="alert alert--<%= flash.type %>" role="status"><%= flash.text %></div>
+    <% } %>

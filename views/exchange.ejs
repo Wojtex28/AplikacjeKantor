@@ -1,59 +1,64 @@
-<%- include('partials/header') %>
+<%- include('partials/head') %>
 
-<div class="jumbotron text-center">
-    <div class="container">
-        <i class="fas fa-dollar-sign fa-6x"></i>
-        <h1 class="display-3">Wymień</h1>
-        <hr />
-        <div>
+<section class="card narrow">
+  <h1>Wymiana walut</h1>
+  <% if (!ratesAvailable) { %>
+    <div class="alert alert--error" role="alert">Kursy walut są chwilowo niedostępne – wymiana jest wstrzymana.</div>
+  <% } %>
+  <% if (error) { %><div class="alert alert--error" role="alert"><%= error %></div><% } %>
 
-            <form action="/exchange" method="POST">
-                <div class="form-row">
-                    <div class="col">
-                        <label for="exampleFormControlSelect1">Ilość</label>
-                        <input name="quanity" class="form-control" type="number" />
-                    </div>
-                    <div class="col">
+  <form action="/wymiana" method="post" class="form" id="exchange-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
-                        <div class="form-group">
-                            <label for="drop1">Wymień</label>
-                            <select class="form-control" id="drop1" name="from">
-                                <option value="USD">USD</option>
-                                <option value="EUR">EUR</option>
-                                <option value="NOK">NOK</option>
-                                <option value="PLN">PLN</option>
-                                <option value="GBP">GBP</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="form-group">
-                            <label for="drop2">Na</label>
-                            <select class="form-control" id="drop2" name="to">
-                                <option value="USD">USD</option>
-                                <option value="EUR">EUR</option>
-                                <option value="NOK">NOK</option>
-                                <option value="PLN">PLN</option>
-                                <option value="GBP">GBP</option>
-                            </select>
-                        </div>
-
-                    </div>
-                </div>
-                <div class="form-group row">
-                    <button class="btn btn-success" type="submit">Wymień </button>
-                </div>
-            </form>
-
-
-
-        </div>
-        <div>
-            <a href="/kantor">
-                <i class="arrow fas fa-long-arrow-alt-left fa-5x"></i>
-            </a>
-        </div>
+    <div class="field-row">
+      <label class="field field--grow">
+        <span>Oddajesz</span>
+        <input type="text" name="amount" value="<%= values.amount %>" inputmode="decimal"
+               placeholder="0,00" autocomplete="off" required autofocus>
+      </label>
+      <label class="field">
+        <span>&nbsp;</span>
+        <select name="from">
+          <% for (const code of CODES) { %>
+            <option value="<%= code %>" <%= values.from === code ? 'selected' : '' %>><%= code %></option>
+          <% } %>
+        </select>
+      </label>
     </div>
-</div>
+    <p class="small muted field-hint">
+      Dostępne: <button type="button" class="link-button" id="use-max"><span id="available" class="num"></span></button>
+    </p>
 
-<%- include('partials/footer') %>
+    <div class="swap-row">
+      <button type="button" class="swap" id="swap" title="Zamień waluty" aria-label="Zamień waluty">⇅</button>
+    </div>
+
+    <div class="field-row">
+      <div class="field field--grow">
+        <span>Otrzymasz</span>
+        <output class="result num" id="result" for="exchange-form">—</output>
+      </div>
+      <label class="field">
+        <span>&nbsp;</span>
+        <select name="to">
+          <% for (const code of CODES) { %>
+            <option value="<%= code %>" <%= values.to === code ? 'selected' : '' %>><%= code %></option>
+          <% } %>
+        </select>
+      </label>
+    </div>
+    <p class="small muted field-hint" id="rate-info"></p>
+
+    <button type="submit" class="btn btn--block" <%= ratesAvailable ? '' : 'disabled' %>>Wymień</button>
+  </form>
+  <p class="small muted">
+    Wymiana między dwiema walutami obcymi idzie przez PLN (kurs kupna, potem sprzedaży).
+    Kwotę zaokrąglamy w dół do pełnego grosza/centa.
+    <% if (effectiveDate) { %>Kursy z <%= effectiveDate %>.<% } %>
+  </p>
+</section>
+
+<script type="application/json" id="exchange-data"><%- JSON.stringify({ rates, balances }).replace(/</g, '\\u003c') %></script>
+<script src="/js/exchange.js" defer></script>
+
+<%- include('partials/foot') %>
